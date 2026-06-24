@@ -1,0 +1,121 @@
+﻿<Window x:Class="PR8.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PR8"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="412.659">
+    <Grid>
+        <Border
+            CornerRadius="5" 
+            Width="380" 
+            Height="400">
+            <Border.Background>
+                <SolidColorBrush Color="{DynamicResource {x:Static SystemColors.ActiveCaptionColorKey}}"/>
+            </Border.Background>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" MinHeight="167"/>
+                    <!-- Image -->
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto" MinHeight="52"/>
+                    <!-- TextBox: e-mail -->
+                    <RowDefinition Height="Auto" MinHeight="64"/>
+                    <!-- PasswordBox -->
+                    <!-- Label: Забыли пароль? -->
+                    <RowDefinition/>
+                    <!-- Button (остаток) -->
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Image (СНАЧАЛА) -->
+                <!--<Image Grid.Row="0"
+                   Margin="149,20"
+                   Width="82"
+                   Source="/2378497_1.png"
+                   HorizontalAlignment="Center"/>-->
+
+                <!-- Label: АИСУ «Апостроф» -->
+                <Label
+                   Content="ВАИСУД ГОБУЗ «Кировская&#xD;&#xA;центральная районная больница»"
+                   Margin="45,113,21,0"
+                   FontWeight="Bold" 
+                   FontSize="16"
+                   HorizontalAlignment="Center"
+                   Foreground="White" Width="314"/>
+
+                <!-- TextBox: e-mail -->
+                <TextBox x:Name="emailBox" 
+                     GotFocus="emailBox_GotFocus"
+                     Grid.Row="2"
+                     Margin="45,10"
+                     Text="e-mail"
+                     TextWrapping="Wrap" 
+                     FontSize="12" 
+                     FontFamily="Arial"
+                     Width="290"
+                     HorizontalAlignment="Center"
+                     VerticalContentAlignment="Center"
+                     Padding="5,0,0,0"/>
+
+                <!-- PasswordBox -->
+                <Grid>   
+                    <PasswordBox x:Name="passwordBox"
+                                 Grid.Row="3"
+                                 Width="290"
+                                 Height="30"
+                                 Margin="45,10,45,20"
+                                 HorizontalAlignment="Center"
+                                 VerticalContentAlignment="Center"
+                                 TabIndex="1"                 Padding="5,0,0,0"                 PasswordChanged="passwordBox_PasswordChanged">       
+                        <!-- PasswordBox не может содержать дочерние элементы,              поэтому TextBlock размещается поверх него в одном Grid -->    
+                    </PasswordBox>
+                    <TextBlock x:Name="passwordBlock"               Text="password"               Foreground="Gray"               IsHitTestVisible="False"               VerticalAlignment="Center"               HorizontalAlignment="Left"               Margin="50,0,0,0"               Grid.Row="3">       
+                        <TextBlock.Style>           
+                            <Style TargetType="TextBlock">               
+                                <Setter Property="Visibility" Value="Visible"/>                
+                                <Style.Triggers>                   
+                                    <DataTrigger Binding="{Binding Text.Length, ElementName=passwordBox}" Value="0">                       
+                                        <Setter Property="Visibility" Value="Visible"/>                    
+                                    </DataTrigger>                    
+                                    <DataTrigger Binding="{Binding Text.Length, ElementName=passwordBox}" Value="0">                       
+                                        <!-- Триггер для скрытия, когда есть текст -->                    
+                                    </DataTrigger>                
+                                </Style.Triggers>            
+                            </Style>        
+                        </TextBlock.Style>
+                    </TextBlock>
+
+                    <!-- Label: Забыли пароль? -->
+
+                <!-- Button: Вход (отступ снизу = отступу сверху до Image) -->
+                <Button x:Name="btnAutorisation" 
+                    Grid.Row="4"
+                    Content="Вход" 
+                    Margin="143,0,141,87"
+                    Width="96" 
+                    FontWeight="Bold" 
+                    FontSize="14" 
+                    Cursor="Hand" 
+                    TabIndex="2"
+                    HorizontalAlignment="Center" RenderTransformOrigin="0.469,-0.264" Click="btnAutorisation_Click">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border CornerRadius="3" 
+                                Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </Grid>
+        </Border>
+    </Grid>
+
+</Window>
